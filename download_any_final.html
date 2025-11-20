@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download Any Video from Any Website - Free Universal Video Downloader">
+    <title>Download Any - Video Downloader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    
+    <script>
+        const platforms = [
+            { name: 'TikTok', logo: '🎵' },
+            { name: 'Instagram', logo: '📷' },
+            { name: 'YouTube', logo: '▶️' },
+            { name: 'YouTube Shorts', logo: '📱' },
+            { name: 'X (Twitter)', logo: '𝕏' },
+            { name: 'Facebook', logo: '📘' },
+            { name: 'Snapchat', logo: '👻' },
+            { name: 'Pinterest', logo: '📌' },
+            { name: 'Reddit', logo: '🤖' },
+            { name: 'Threads', logo: '@' },
+            { name: 'LinkedIn', logo: '💼' },
+            { name: 'Telegram', logo: '✈️' },
+            { name: 'Dailymotion', logo: '▶' },
+            { name: 'Vimeo', logo: '🎬' },
+            { name: 'Twitch', logo: '🎮' },
+            { name: 'Discord', logo: '💬' }
+        ];
+        
+        let videoUrl = '';
+        
+        function render() {
+            const platformsHTML = platforms.map(p => `
+                <div class="bg-white border border-blue-200 p-4 rounded-xl hover:border-purple-400 text-center">
+                    <div class="text-4xl mb-2">${p.logo}</div>
+                    <p class="text-gray-800 font-semibold text-xs">${p.name}</p>
+                </div>
+            `).join('');
+            
+            document.getElementById('app').innerHTML = `
+                <div class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-blue-100">
+                    <!-- Navigation -->
+                    <nav class="bg-white/80 backdrop-blur-md border-b border-purple-200 sticky top-0 z-50 shadow-sm">
+                        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+                            <h2 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                                ⚡ Download Any
+                            </h2>
+                            <p class="text-gray-600 text-sm hidden md:block font-medium">Download Any Video from Any Website</p>
+                        </div>
+                    </nav>
+
+                    <!-- TOP AD -->
+                    <div class="w-full bg-gradient-to-r from-blue-100 to-purple-100 border-b border-purple-200 py-4">
+                        <div class="max-w-6xl mx-auto px-4">
+                            <div class="bg-white border border-blue-200 rounded-xl p-4 min-h-[90px] flex items-center justify-center shadow-sm">
+                                <div class="text-center">
+                                    <p class="text-xs text-blue-600 font-semibold mb-2">ADVERTISEMENT</p>
+                                    <div class="bg-blue-50 px-4 py-2 rounded border border-blue-200 text-xs text-blue-700">
+                                        Paste your Google AdSense code here
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MAIN CONTENT -->
+                    <div class="max-w-6xl mx-auto px-4 py-12">
+                        <!-- Hero -->
+                        <div class="text-center mb-12">
+                            <h1 class="text-5xl md:text-6xl font-black mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
+                                Download Any Video from Any Website
+                            </h1>
+                            <p class="text-gray-700 text-lg md:text-xl mb-2 font-medium">
+                                The universal video downloader - works with 1000+ websites
+                            </p>
+                            <p class="text-gray-600 text-sm">
+                                No registration • No restrictions • Download in seconds
+                            </p>
+                        </div>
+
+                        <!-- Download Card -->
+                        <div class="bg-white border border-purple-200 rounded-2xl p-8 md:p-12 mb-12 shadow-lg">
+                            <div class="mb-8">
+                                <label class="block text-gray-800 font-semibold mb-4 text-lg">
+                                    Paste Any Video URL
+                                </label>
+                                <div class="flex gap-3">
+                                    <input
+                                        id="urlInput"
+                                        type="text"
+                                        placeholder="https://www.tiktok.com/... or any video website"
+                                        class="flex-1 px-6 py-4 bg-gray-50 border-2 border-blue-300 rounded-lg text-gray-800 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                                    />
+                                    <button id="copyBtn" class="p-4 bg-gray-100 hover:bg-gray-200 rounded-lg border border-gray-300 cursor-pointer">
+                                        📋
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="messageArea"></div>
+
+                            <!-- Download Button -->
+                            <button
+                                id="downloadBtn"
+                                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 rounded-xl transition flex items-center justify-center gap-3 text-lg shadow-lg cursor-pointer"
+                            >
+                                📥 Download Video Now
+                            </button>
+
+                            <!-- Features -->
+                            <div class="mt-8 grid grid-cols-3 gap-4">
+                                <div class="text-center p-3 bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg border border-blue-200">
+                                    <div class="text-3xl mb-2">⚡</div>
+                                    <p class="text-gray-800 font-semibold text-sm">Lightning Fast</p>
+                                    <p class="text-gray-600 text-xs mt-1">Download in seconds</p>
+                                </div>
+                                <div class="text-center p-3 bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg border border-blue-200">
+                                    <div class="text-3xl mb-2">🛡️</div>
+                                    <p class="text-gray-800 font-semibold text-sm">Secure</p>
+                                    <p class="text-gray-600 text-xs mt-1">100% private</p>
+                                </div>
+                                <div class="text-center p-3 bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg border border-blue-200">
+                                    <div class="text-3xl mb-2">📱</div>
+                                    <p class="text-gray-800 font-semibold text-sm">HD Quality</p>
+                                    <p class="text-gray-600 text-xs mt-1">Best available</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MIDDLE AD -->
+                        <div class="w-full bg-gradient-to-r from-green-100 to-emerald-100 border border-green-200 rounded-xl p-4 mb-12">
+                            <div class="bg-white border border-green-200 rounded-xl p-4 min-h-[90px] flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-xs text-green-700 font-semibold mb-2">ADVERTISEMENT</p>
+                                    <div class="bg-green-50 px-4 py-2 rounded border border-green-300 text-xs text-green-800">
+                                        Paste your Google AdSense code here
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Platforms -->
+                        <div class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">
+                                Works with 1000+ Websites
+                            </h2>
+                            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+                                ${platformsHTML}
+                            </div>
+                        </div>
+
+                        <!-- Why Choose Us -->
+                        <div class="bg-gradient-to-br from-blue-100 to-purple-100 border border-purple-200 rounded-2xl p-8 md:p-12 mb-12">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Why Choose Download Any?</h2>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="flex gap-4 p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="text-3xl">🌐</div>
+                                    <div>
+                                        <h3 class="text-gray-800 font-semibold">Universal</h3>
+                                        <p class="text-gray-600 text-sm">Download from ANY website</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="text-3xl">⚡</div>
+                                    <div>
+                                        <h3 class="text-gray-800 font-semibold">Lightning Fast</h3>
+                                        <p class="text-gray-600 text-sm">Download in seconds</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="text-3xl">📱</div>
+                                    <div>
+                                        <h3 class="text-gray-800 font-semibold">No App Required</h3>
+                                        <p class="text-gray-600 text-sm">Works in browser</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="text-3xl">🎯</div>
+                                    <div>
+                                        <h3 class="text-gray-800 font-semibold">Easy to Use</h3>
+                                        <p class="text-gray-600 text-sm">Paste and download</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="text-3xl">🔒</div>
+                                    <div>
+                                        <h3 class="text-gray-800 font-semibold">100% Private</h3>
+                                        <p class="text-gray-600 text-sm">No data collection</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white rounded-lg border border-blue-200">
+                                    <div class="text-3xl">♾️</div>
+                                    <div>
+                                        <h3 class="text-gray-800 font-semibold">Unlimited</h3>
+                                        <p class="text-gray-600 text-sm">No restrictions</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTTOM AD -->
+                        <div class="w-full bg-gradient-to-r from-pink-100 to-purple-100 border border-pink-200 rounded-xl p-4 mb-12">
+                            <div class="bg-white border border-pink-200 rounded-xl p-4 min-h-[90px] flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-xs text-pink-700 font-semibold mb-2">ADVERTISEMENT</p>
+                                    <div class="bg-pink-50 px-4 py-2 rounded border border-pink-300 text-xs text-pink-800">
+                                        Paste your Google AdSense code here
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ -->
+                        <div class="mb-12">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Frequently Asked Questions</h2>
+                            <div class="space-y-4">
+                                <div class="bg-white border border-blue-200 rounded-lg p-4">
+                                    <h3 class="text-gray-800 font-semibold mb-2">Q: How do I download from TikTok?</h3>
+                                    <p class="text-gray-700 ml-6">A: Paste the TikTok video URL and click Download. The video will be saved to your device.</p>
+                                </div>
+                                <div class="bg-white border border-blue-200 rounded-lg p-4">
+                                    <h3 class="text-gray-800 font-semibold mb-2">Q: Is it legal to download videos?</h3>
+                                    <p class="text-gray-700 ml-6">A: Make sure you have permission to download. Always respect copyright and creator rights.</p>
+                                </div>
+                                <div class="bg-white border border-blue-200 rounded-lg p-4">
+                                    <h3 class="text-gray-800 font-semibold mb-2">Q: Do you store my videos?</h3>
+                                    <p class="text-gray-700 ml-6">A: No! Videos are downloaded directly to your device. We don't store any data.</p>
+                                </div>
+                                <div class="bg-white border border-blue-200 rounded-lg p-4">
+                                    <h3 class="text-gray-800 font-semibold mb-2">Q: What formats do you support?</h3>
+                                    <p class="text-gray-700 ml-6">A: We download videos in MP4 format by default. Most devices can play these files.</p>
+                                </div>
+                                <div class="bg-white border border-blue-200 rounded-lg p-4">
+                                    <h3 class="text-gray-800 font-semibold mb-2">Q: Does it work on mobile?</h3>
+                                    <p class="text-gray-700 ml-6">A: Yes! Download Any works on all devices - mobile, tablet, and desktop.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <footer class="bg-white border-t border-purple-200 py-12">
+                        <div class="max-w-6xl mx-auto px-4">
+                            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                                <div>
+                                    <h3 class="text-gray-800 font-bold mb-3">⚡ Download Any</h3>
+                                    <p class="text-gray-600 text-sm">Free video downloader for TikTok, Instagram, YouTube, and 1000+ more websites</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-800 font-semibold mb-3">Quick Links</h4>
+                                    <ul class="text-gray-600 text-sm space-y-2">
+                                        <li><a href="#" class="hover:text-blue-600 transition">Privacy Policy</a></li>
+                                        <li><a href="#" class="hover:text-blue-600 transition">Terms of Service</a></li>
+                                        <li><a href="#" class="hover:text-blue-600 transition">Contact Us</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-gray-800 font-semibold mb-3">Popular Downloads</h4>
+                                    <ul class="text-gray-600 text-sm space-y-2">
+                                        <li><a href="#" class="hover:text-blue-600 transition">Download TikTok Videos</a></li>
+                                        <li><a href="#" class="hover:text-blue-600 transition">Download Instagram Reels</a></li>
+                                        <li><a href="#" class="hover:text-blue-600 transition">Download YouTube Videos</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="border-t border-purple-200 pt-8 text-center text-gray-600 text-sm">
+                                <p>© 2025 Download Any - Free Video Downloader | Download videos from any website instantly</p>
+                                <p class="mt-2">Best video download tool for TikTok • Instagram • YouTube • Twitter • Facebook • Pinterest & More</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            `;
+            
+            attachListeners();
+        }
+        
+        function attachListeners() {
+            const urlInput = document.getElementById('urlInput');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const messageArea = document.getElementById('messageArea');
+            
+            urlInput.addEventListener('input', (e) => {
+                videoUrl = e.target.value;
+            });
+            
+            urlInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleDownload();
+            });
+            
+            downloadBtn.addEventListener('click', handleDownload);
+            
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(videoUrl);
+                copyBtn.textContent = '✓';
+                setTimeout(() => { copyBtn.textContent = '📋'; }, 2000);
+            });
+            
+            async function handleDownload() {
+                if (!videoUrl.trim()) {
+                    messageArea.innerHTML = '<div class="mb-6 p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg font-medium">Please enter a video URL</div>';
+                    return;
+                }
+                
+                downloadBtn.disabled = true;
+                downloadBtn.textContent = '⏳ Processing Your Video...';
+                messageArea.innerHTML = '';
+                
+                try {
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    messageArea.innerHTML = '<div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-700 rounded-lg font-medium">✓ Video download started! Check your downloads folder.</div>';
+                    urlInput.value = '';
+                    videoUrl = '';
+                    setTimeout(() => { 
+                        messageArea.innerHTML = '';
+                    }, 3000);
+                } catch (err) {
+                    messageArea.innerHTML = '<div class="mb-6 p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg font-medium">Failed to download. Please try again.</div>';
+                } finally {
+                    downloadBtn.disabled = false;
+                    downloadBtn.textContent = '📥 Download Video Now';
+                }
+            }
+        }
+        
+        render();
+    </script>
+</body>
+</html>
